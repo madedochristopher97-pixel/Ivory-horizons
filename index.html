@@ -3,23 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ivory Horizons | Luxury Travel Concierge & Bespoke African Safaris</title>
-  <meta name="description" content="Ivory Horizons is an ultra-luxury travel concierge specializing in bespoke African safaris, private wilderness expeditions, and high-end retreats tailored to discerning global travelers.">
+  <title>Ivory Horizons Tours | Kenya Safaris: Masai Mara, Samburu, Amboseli and Diani</title>
+  <meta name="description" content="Kenya safari packages with Ivory Horizons Tours: Masai Mara, Samburu, Ol Pejeta, Amboseli, Lake Nakuru and Diani Beach. Stays, meals, park fees, transfers and a guide included.">
   <link rel="icon" type="image/svg+xml" href="assets/tour-icons/favicon-set/ivory-32px.svg">
   <link rel="icon" type="image/svg+xml" href="assets/tour-icons/favicon-set/ivory-512px.svg" sizes="any">
   <link rel="apple-touch-icon" href="assets/tour-icons/favicon-set/ivory-180px.svg">
   <meta name="apple-mobile-web-app-title" content="Ivory Horizons">
   <link rel="manifest" href="site.webmanifest">
-  
-  <link rel="preload" as="image" href="assets/hero/hero-1-poster.webp" fetchpriority="high">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&display=swap"></noscript>
+  <link rel="preload" as="image" href="assets/images/safari/planet-samburu.webp" imagesrcset="assets/images/safari/planet-samburu.webp 480w, assets/images/safari/planet-samburu-960.webp 960w" imagesizes="(max-width: 768px) 104vw, 100vh" fetchpriority="high">
   
   <link rel="stylesheet" href="assets/vendor/lenis/lenis.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="assets/vendor/lenis/lenis.css"></noscript>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-supersoft-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/glacial-indifference-400.woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="safari.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -31,19 +29,16 @@
   <header class="site-header" id="siteHeader">
     <div class="header-container">
       <a href="index.html" class="brand-logo" aria-label="Ivory Horizons Home">
-        <img width="645" height="298" src="assets/images/ivory-dark-no-bg.png" alt="Ivory Horizons Tours logo" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="logo-mark-text" style="display: none;"><span class="logo-accent">Ivory</span> Horizons</span>
+        <img width="645" height="298" src="assets/images/ivory-dark-no-bg.png" alt="Ivory Horizons Tours logo" class="brand-logo-img">
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
         <ul class="nav-list">
-          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="#safaris" class="nav-link">Safaris</a></li>
           <li><a href="#offers" class="nav-link">Offers</a></li>
           <li><a href="#destinations" class="nav-link">Destinations</a></li>
-          <li><a href="#experiences" class="nav-link">Experiences</a></li>
-          <li><a href="#journeys" class="nav-link">Tours</a></li>
-          <li><a href="accommodation.html" class="nav-link">Accommodation</a></li>
-          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="accommodation.html" class="nav-link">Stays</a></li>
+          <li><a href="blog.html" class="nav-link">Journal</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
@@ -60,69 +55,142 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <!-- Section 1: Hero Section (looping muted video playlist, poster shown until playback / for reduced motion) -->
-    <section class="hero-inspo-layout" id="home">
-      <div class="hero-bg-wrapper">
-        <video class="hero-video-bg" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero/hero-1-poster.webp" width="800" height="450" aria-hidden="true" tabindex="-1">
-          <source src="assets/hero/hero-1.mp4" type="video/mp4">
-        </video>
-        <div class="hero-overlay"></div>
-      </div>
-
-      <div class="container hero-container-grid">
-        <div class="hero-content-left">
-          <span class="hero-tag">Travel Across Africa</span>
-          <h1 class="hero-title">Your Next Story Lies Beyond The Horizon</h1>
-          <p class="hero-description">
-            Unforgettable African safaris, pristine beachfront sanctuaries, and rare global encounters curated exclusively for your vision.
-          </p>
-
-          <div class="hero-cta-group">
-            <button type="button" class="btn btn-inspo-primary concierge-trigger" id="heroPrimaryCta">Plan My Trip</button>
-            <button type="button" class="btn-play-trigger" id="playMusicBtn" aria-label="Toggle background theme music">
-              <span class="play-icon" id="playIcon">▶</span>
-              <span class="play-text" id="playText">Play Theme Music</span>
-            </button>
-          </div>
+    <!-- Hero: each place is a panorama wrapped into a planet; it unrolls as you scroll (planet.js, places in safari.js) -->
+    <section class="world " id="home" style="--sky: #cf9166">
+      <div class="world-stage">
+        <img class="world-poster" src="assets/images/safari/planet-samburu.webp" srcset="assets/images/safari/planet-samburu.webp 480w, assets/images/safari/planet-samburu-960.webp 960w" sizes="(max-width: 768px) 104vw, 100vh" width="480" height="480" alt="" fetchpriority="high">
+        <canvas class="world-canvas" aria-hidden="true"></canvas>
+        <canvas class="world-birds" aria-hidden="true"></canvas>
+        <div class="world-shade"></div>
+        <div class="world-tools">
+          <button type="button" class="btn-play-trigger" id="playMusicBtn" aria-label="Toggle background theme music"><span class="play-icon" id="playIcon">▶</span><span class="play-text" id="playText">Play Theme Music</span></button>
         </div>
-
-        <div class="hero-offers">
-        <a class="hero-offer" href="#offers" data-offer-slide="0" data-offer-end="2027-01-03" aria-label="Festive season offer: Diani Package, 22 December to 3 January. See the offer">
-          <img class="hero-offer-thumb" width="640" height="960" src="assets/images/offers/diani-package-640.webp" alt="" decoding="async">
-          <span class="hero-offer-text">
-            <span class="hero-offer-kicker">Festive Season Offer</span>
-            <span class="hero-offer-title">Diani Package</span>
-            <span class="hero-offer-date">22 Dec &ndash; 3 Jan &middot; 3 nights by the ocean</span>
-            <span class="hero-offer-link">See the offer &rarr;</span>
-          </span>
-        </a>
-        <a class="hero-offer" href="#offers" data-offer-slide="1" data-offer-end="2027-01-03" aria-label="Festive season offer: Samburu Package, 22 December to 3 January, USD 395. See the offer">
-          <img class="hero-offer-thumb" width="640" height="854" src="assets/images/offers/samburu-package-640.webp" alt="" decoding="async">
-          <span class="hero-offer-text">
-            <span class="hero-offer-kicker">Festive Season Offer</span>
-            <span class="hero-offer-title">Samburu Package</span>
-            <span class="hero-offer-date">22 Dec &ndash; 3 Jan &middot; 2 nights &middot; USD 395</span>
-            <span class="hero-offer-link">See the offer &rarr;</span>
-          </span>
-        </a>
-        <a class="hero-offer" href="#offers" data-offer-slide="2" data-offer-end="2027-01-03" aria-label="Festive season offer: Masai Mara Package, 22 December to 3 January, USD 600. See the offer">
-          <img class="hero-offer-thumb" width="640" height="854" src="assets/images/offers/masai-mara-package-640.webp" alt="" decoding="async">
-          <span class="hero-offer-text">
-            <span class="hero-offer-kicker">Festive Season Offer</span>
-            <span class="hero-offer-title">Masai Mara Package</span>
-            <span class="hero-offer-date">22 Dec &ndash; 3 Jan &middot; 2 nights &middot; USD 600</span>
-            <span class="hero-offer-link">See the offer &rarr;</span>
-          </span>
-        </a>
+        <div class="world-ui">
+          <div class="world-swap">
+            <h1 class="sr-only">Kenya safaris with Ivory Horizons Tours</h1>
+            <h2 class="world-name">Samburu</h2>
+            <p class="world-line">Dusty plains, rugged hills and giraffes against the sunset.</p>
+            <div class="facts">
+              <a class="see" href="safari-samburu.html" aria-label="See the trip: Samburu">See the trip <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <span class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span data-where>Nairobi, Samburu, Masai Mara</span></span>
+              <span class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg><span data-nights>6 nights</span></span>
+            </div>
+          </div>
+          <div class="world-pick" role="group" aria-label="Choose a place">
+            <button type="button" class="round world-auto" aria-label="Pause the slideshow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+            <button type="button" class="round" data-step="-1" aria-label="Previous place"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <div class="world-thumbs"><button type="button" class="world-thumb" aria-pressed="true" aria-label="Samburu"><img src="assets/images/safari/thumb-samburu.webp" width="240" height="135" alt=""></button><button type="button" class="world-thumb" aria-pressed="false" aria-label="Masai Mara"><img src="assets/images/safari/thumb-mara.webp" width="240" height="135" alt=""></button><button type="button" class="world-thumb" aria-pressed="false" aria-label="Amboseli"><img src="assets/images/safari/thumb-amboseli.webp" width="240" height="135" alt=""></button><button type="button" class="world-thumb" aria-pressed="false" aria-label="Ol Pejeta"><img src="assets/images/safari/thumb-ol-pejeta.webp" width="240" height="135" alt=""></button><button type="button" class="world-thumb" aria-pressed="false" aria-label="Nakuru"><img src="assets/images/safari/thumb-nakuru.webp" width="240" height="135" alt=""></button><button type="button" class="world-thumb" aria-pressed="false" aria-label="Diani"><img src="assets/images/safari/thumb-diani.webp" width="240" height="135" alt=""></button><button type="button" class="world-thumb" aria-pressed="false" aria-label="Cappadocia"><img src="assets/images/safari/thumb-cappadocia.webp" width="240" height="135" alt=""></button></div>
+            <button type="button" class="round" data-step="1" aria-label="Next place"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Festive Offers: seasonal packages shown as a swipeable carousel. To add another offer, copy one <article class="offer-card"> inside .offers-track and swap the image, text, dates and data-offer-end (add a matching hero teaser with data-offer-slide). Expired offers hide themselves (see app.js). -->
+    <section class="statement wrap">
+      <p><span class="w">We</span> <span class="w">take</span> <span class="w">you</span> <span class="w">out</span> <span class="w">to</span> <span class="w">the</span> <span class="w">dusty</span> <span class="w">plains</span> <img class="w" src="assets/images/safari/thumb-samburu.webp" width="240" height="135" alt="" loading="lazy"> <span class="w">the</span> <span class="w">pink</span> <span class="w">lakes</span> <img class="w" src="assets/images/safari/thumb-nakuru.webp" width="240" height="135" alt="" loading="lazy"> <span class="w">and</span> <span class="w">the</span> <span class="w">warm</span> <span class="w">sea</span> <img class="w" src="assets/images/safari/thumb-diani.webp" width="240" height="135" alt="" loading="lazy"> <span class="w">of</span> <span class="w">Kenya,</span> <span class="w">with</span> <span class="w">a</span> <span class="w">guide</span> <span class="w">who</span> <span class="w">knows</span> <span class="w">the</span> <span class="w">way.</span></p>
+      <a class="go " href="#safaris">Choose your safari<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></a>
+    </section>
+
+    <!-- Safari packages. Each card links to its own page. -->
+    <section class="safaris wrap" id="safaris">
+      <div class="head">
+        <div>
+          <h2 class="section-title">Pick your safari</h2>
+          <p>Seven routes for 2027. Every one includes your stays, meals, park fees, airport transfers and an English-speaking guide.</p>
+        </div>
+      </div>
+      <ol class="stack">
+          <li><a class="trip" href="safari-samburu.html">
+              <picture><source media="(max-width: 600px)" srcset="assets/images/safari/card-samburu-tall.webp" width="1080" height="1620"><img src="assets/images/safari/card-samburu.webp" srcset="assets/images/safari/card-samburu-800.webp 800w, assets/images/safari/card-samburu.webp 1600w, assets/images/safari/card-samburu-2400.webp 2400w" sizes="(max-width: 1290px) max(100vw, 1070px), 1240px" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+              <img class="trip-planet" src="assets/images/safari/planet-samburu.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+              <div class="trip-in">
+                <div>
+                  <h3>The Plains of Samburu</h3>
+                  <p>Dusty plains, rugged hills and giraffes at sunset, then three nights in the Mara.</p>
+                  <ul class="facts"><li class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg>6 nights</li><li class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/></svg>3 stops</li></ul>
+                </div>
+                <span class="go go--light">View trip<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span>
+              </div>
+            </a></li>
+          <li><a class="trip" href="safari-ol-pejeta.html">
+              <picture><source media="(max-width: 600px)" srcset="assets/images/safari/card-ol-pejeta-tall.webp" width="1080" height="1620"><img src="assets/images/safari/card-ol-pejeta.webp" srcset="assets/images/safari/card-ol-pejeta-800.webp 800w, assets/images/safari/card-ol-pejeta.webp 1600w, assets/images/safari/card-ol-pejeta-2400.webp 2400w" sizes="(max-width: 1290px) max(100vw, 1070px), 1240px" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+              <img class="trip-planet" src="assets/images/safari/planet-ol-pejeta.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+              <div class="trip-in">
+                <div>
+                  <h3>The Scorched Plateau of Ol Pejeta</h3>
+                  <p>Rhinos and leopards on the high, dry plateau below Mount Kenya.</p>
+                  <ul class="facts"><li class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg>6 nights</li><li class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/></svg>3 stops</li></ul>
+                </div>
+                <span class="go go--light">View trip<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span>
+              </div>
+            </a></li>
+          <li><a class="trip" href="safari-amboseli.html">
+              <picture><source media="(max-width: 600px)" srcset="assets/images/safari/card-amboseli-tall.webp" width="1080" height="1620"><img src="assets/images/safari/card-amboseli.webp" srcset="assets/images/safari/card-amboseli-800.webp 800w, assets/images/safari/card-amboseli.webp 1600w, assets/images/safari/card-amboseli-2400.webp 2400w" sizes="(max-width: 1290px) max(100vw, 1070px), 1240px" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+              <img class="trip-planet" src="assets/images/safari/planet-amboseli.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+              <div class="trip-in">
+                <div>
+                  <h3>The Great Three-Piecer: Amboseli</h3>
+                  <p>Big elephants under Kilimanjaro, then the open grass of the Mara.</p>
+                  <ul class="facts"><li class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg>6 nights</li><li class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/></svg>3 stops</li></ul>
+                </div>
+                <span class="go go--light">View trip<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span>
+              </div>
+            </a></li>
+          <li><a class="trip" href="safari-mara-deep-dive.html">
+              <picture><source media="(max-width: 600px)" srcset="assets/images/safari/card-mara-deep-dive-tall.webp" width="1080" height="1620"><img src="assets/images/safari/card-mara-deep-dive.webp" srcset="assets/images/safari/card-mara-deep-dive-800.webp 800w, assets/images/safari/card-mara-deep-dive.webp 1600w, assets/images/safari/card-mara-deep-dive-2400.webp 2400w" sizes="(max-width: 1290px) max(100vw, 1070px), 1240px" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+              <img class="trip-planet" src="assets/images/safari/planet-mara.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+              <div class="trip-in">
+                <div>
+                  <h3>Deep Dive of the Masai Mara</h3>
+                  <p>Slow down and stay: five nights in the main reserve, plus one conservancy.</p>
+                  <ul class="facts"><li class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg>5 nights in the reserve</li><li class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/></svg>Plus 1 conservancy</li></ul>
+                </div>
+                <span class="go go--light">View trip<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span>
+              </div>
+            </a></li>
+          <li><a class="trip" href="safari-mara-wonders.html">
+              <picture><source media="(max-width: 600px)" srcset="assets/images/safari/card-mara-wonders-tall.webp" width="1080" height="1620"><img src="assets/images/safari/card-mara-wonders.webp" srcset="assets/images/safari/card-mara-wonders-800.webp 800w, assets/images/safari/card-mara-wonders.webp 1600w, assets/images/safari/card-mara-wonders-2400.webp 2400w" sizes="(max-width: 1290px) max(100vw, 1070px), 1240px" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+              <img class="trip-planet" src="assets/images/safari/planet-mara.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+              <div class="trip-in">
+                <div>
+                  <h3>The Wonders of the Masai Mara</h3>
+                  <p>The classic. One night in Nairobi, then straight to the savannah.</p>
+                  <ul class="facts"><li class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg>4 nights</li><li class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/></svg>2 stops</li></ul>
+                </div>
+                <span class="go go--light">View trip<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span>
+              </div>
+            </a></li>
+          <li><a class="trip" href="safari-nakuru.html">
+              <picture><source media="(max-width: 600px)" srcset="assets/images/safari/card-nakuru-tall.webp" width="1080" height="1620"><img src="assets/images/safari/card-nakuru.webp" srcset="assets/images/safari/card-nakuru-800.webp 800w, assets/images/safari/card-nakuru.webp 1600w, assets/images/safari/card-nakuru-2400.webp 2400w" sizes="(max-width: 1290px) max(100vw, 1070px), 1240px" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+              <img class="trip-planet" src="assets/images/safari/planet-nakuru.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+              <div class="trip-in">
+                <div>
+                  <h3>The Big Lake of Nakuru</h3>
+                  <p>Flamingos, two Rift Valley lakes, Amboseli and the Mara in one journey.</p>
+                  <ul class="facts"><li class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg>8 nights</li><li class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/></svg>5 stops</li></ul>
+                </div>
+                <span class="go go--light">View trip<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span>
+              </div>
+            </a></li>
+          <li><a class="trip" href="safari-diani.html">
+              <picture><source media="(max-width: 600px)" srcset="assets/images/safari/card-diani-tall.webp" width="1080" height="1620"><img src="assets/images/safari/card-diani.webp" srcset="assets/images/safari/card-diani-800.webp 800w, assets/images/safari/card-diani.webp 1600w, assets/images/safari/card-diani-2400.webp 2400w" sizes="(max-width: 1290px) max(100vw, 1070px), 1240px" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+              <img class="trip-planet" src="assets/images/safari/planet-diani.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+              <div class="trip-in">
+                <div>
+                  <h3>The Sandy Beaches of Diani</h3>
+                  <p>Three nights of safari, then three nights with your feet in the sand.</p>
+                  <ul class="facts"><li class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg>7 nights</li><li class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/></svg>3 stops</li></ul>
+                </div>
+                <span class="go go--light">View trip<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span>
+              </div>
+            </a></li>
+      </ol>
+    </section>
+
+    <!-- Festive Offers: seasonal packages shown as a swipeable carousel. To add another offer, copy one <article class="offer-card"> inside .offers-track and swap the image, text, dates and data-offer-end. Expired offers hide themselves (see app.js). -->
     <section class="section section-offers" id="offers" aria-labelledby="offersTitle">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-badge">Festive Season</span>
           <h2 class="section-title" id="offersTitle">Holiday Offers</h2>
           <p class="section-subtitle">
             Spend the holidays by the ocean. Packages for the Christmas and New Year break, planned end to end by our team.
@@ -227,530 +295,123 @@
       </div>
     </section>
 
-    <!-- Section 2: Curated Modalities (Experiences) -->
-    <section class="section section-experiences" id="experiences">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-badge">Bespoke Modalities</span>
-          <h2 class="section-title">Curated Experience Styles</h2>
-          <p class="section-subtitle">
-            Whether pursuing wildlife migrations, pristine island sands, or cultural heritage, each style is tailored to perfection.
-          </p>
+    <section class="months wrap" id="when">
+      <div class="head head--center">
+        <h2 class="section-title">Where to go, month by month</h2>
+        <p>Pick a month and we will show you where we would go.</p>
+      </div>
+      <div class="year">
+        <img class="year-img on" src="assets/images/safari/pano-amboseli.webp" srcset="assets/images/safari/pano-amboseli-1024.webp 1024w, assets/images/safari/pano-amboseli.webp 2048w, assets/images/safari/pano-amboseli-2560.webp 2560w" sizes="(max-width: 1290px) max(100vw, 1120px), 1240px" width="2048" height="1142" alt="" loading="lazy">
+        <img class="year-img" alt="" width="2048" height="1142">
+        <div class="year-text" aria-live="polite">
+          <div><h3>Amboseli</h3><p>Dry, clear mornings give you a good chance of seeing Kilimanjaro without cloud.</p></div>
+          <a class="go go--light" href="safari-amboseli.html">See the trip<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></a>
         </div>
-
-        <div class="experience-grid">
-          <!-- Modality 1: Safari Adventure -->
-          <article class="experience-card">
-            <div class="card-image-wrap">
-              <img width="1024" height="683" decoding="async" src="assets/images/curated-modalities/safari-adventure.webp" srcset="assets/images/curated-modalities/safari-adventure-640.webp 640w, assets/images/curated-modalities/safari-adventure.webp 1024w, assets/images/curated-modalities/safari-adventure-1920.webp 1920w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 400px" alt="Safari Adventure in East Africa" loading="lazy" onerror="this.src='assets/images/journey-migration.webp';">
-              <div class="card-overlay"></div>
-            </div>
-            <div class="card-content">
-              <span class="card-category">Wilderness</span>
-              <h3 class="card-title">Safari Adventures</h3>
-              <p class="card-desc">Fly-in safaris, private game drives, dawn hot air ballooning, and luxury tented bush stays.</p>
-              <button type="button" class="card-link concierge-trigger" data-type="Safari Adventure">Plan Safari Escape &rarr;</button>
-            </div>
-          </article>
-
-          <!-- Modality 2: Honeymoon Journeys -->
-          <article class="experience-card">
-            <div class="card-image-wrap">
-              <img width="1024" height="683" decoding="async" src="assets/images/curated-modalities/honeymoon-journeys.webp" srcset="assets/images/curated-modalities/honeymoon-journeys-640.webp 640w, assets/images/curated-modalities/honeymoon-journeys.webp 1024w, assets/images/curated-modalities/honeymoon-journeys-1920.webp 1920w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 400px" alt="Honeymoon Journeys in Zanzibar and Mauritius" loading="lazy" onerror="this.src='assets/images/honeymoon-journey.webp';">
-              <div class="card-overlay"></div>
-            </div>
-            <div class="card-content">
-              <span class="card-category">Romance</span>
-              <h3 class="card-title">Honeymoon Journeys</h3>
-              <p class="card-desc">Intimate beachfront villas, private dhow dinners, couples' spa rituals, and secluded stargazing.</p>
-              <button type="button" class="card-link concierge-trigger" data-type="Honeymoon">Plan Honeymoon &rarr;</button>
-            </div>
-          </article>
-
-          <!-- Modality 3: Cultural Discoveries -->
-          <article class="experience-card">
-            <div class="card-image-wrap">
-              <img width="1024" height="683" decoding="async" src="assets/images/curated-modalities/cultural-discoveries.webp" srcset="assets/images/curated-modalities/cultural-discoveries-640.webp 640w, assets/images/curated-modalities/cultural-discoveries.webp 1024w, assets/images/curated-modalities/cultural-discoveries-1920.webp 1920w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 400px" alt="Cultural Discoveries in Ghana and Egypt" loading="lazy" onerror="this.src='assets/images/founder-story.webp';">
-              <div class="card-overlay"></div>
-            </div>
-            <div class="card-content">
-              <span class="card-category">Heritage</span>
-              <h3 class="card-title">Cultural Discoveries</h3>
-              <p class="card-desc">Historic West African heritage, pharaonic wonders, Swahili spice traditions, and ancestral connection.</p>
-              <button type="button" class="card-link concierge-trigger" data-type="Cultural Discoveries">Plan Cultural Journey &rarr;</button>
-            </div>
-          </article>
-
-          <!-- Modality 4: Wildlife Encounters -->
-          <article class="experience-card">
-            <div class="card-image-wrap">
-              <img width="1024" height="685" decoding="async" src="assets/images/curated-modalities/wildlife-experiences.webp" srcset="assets/images/curated-modalities/wildlife-experiences-640.webp 640w, assets/images/curated-modalities/wildlife-experiences.webp 1024w, assets/images/curated-modalities/wildlife-experiences-1920.webp 1920w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 400px" alt="Wildlife experiences mountain gorilla trekking" loading="lazy" onerror="this.src='assets/images/wildlife-experience.webp';">
-              <div class="card-overlay"></div>
-            </div>
-            <div class="card-content">
-              <span class="card-category">Primate Trekking</span>
-              <h3 class="card-title">Wildlife Encounters</h3>
-              <p class="card-desc">Gorilla trekking in mist rainforests, Big Five tracking, and marine conservation explorations.</p>
-              <button type="button" class="card-link concierge-trigger" data-type="Wildlife Expedition">Plan Wildlife Expedition &rarr;</button>
-            </div>
-          </article>
-
-          <!-- Modality 5: City Escapes -->
-          <article class="experience-card">
-            <div class="card-image-wrap">
-              <img width="1024" height="683" decoding="async" src="assets/images/curated-modalities/city-escapes.webp" srcset="assets/images/curated-modalities/city-escapes-640.webp 640w, assets/images/curated-modalities/city-escapes.webp 1024w, assets/images/curated-modalities/city-escapes-1920.webp 1920w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 400px" alt="City Escapes urban luxury travel" loading="lazy" onerror="this.src='assets/images/beach-escape.webp';">
-              <div class="card-overlay"></div>
-            </div>
-            <div class="card-content">
-              <span class="card-category">Urban Luxury</span>
-              <h3 class="card-title">City Escapes</h3>
-              <p class="card-desc">Vibrant skyline sanctuaries, fine dining tours, luxury shopping, and private urban cultural excursions.</p>
-              <button type="button" class="card-link concierge-trigger" data-type="City Escapes">Plan City Escape &rarr;</button>
-            </div>
-          </article>
-
-          <!-- Modality 6: Anniversaries -->
-          <article class="experience-card">
-            <div class="card-image-wrap">
-              <img width="1024" height="683" decoding="async" src="assets/images/curated-modalities/anniversaries.webp" srcset="assets/images/curated-modalities/anniversaries-640.webp 640w, assets/images/curated-modalities/anniversaries.webp 1024w, assets/images/curated-modalities/anniversaries-1920.webp 1920w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 400px" alt="Anniversaries and milestone celebrations" loading="lazy" onerror="this.src='assets/images/luxury-retreat.webp';">
-              <div class="card-overlay"></div>
-            </div>
-            <div class="card-content">
-              <span class="card-category">Milestones</span>
-              <h3 class="card-title">Anniversaries</h3>
-              <p class="card-desc">Tailored milestone celebrations, private island buyouts, renewal of vows, and bespoke luxury itineraries.</p>
-              <button type="button" class="card-link concierge-trigger" data-type="Anniversary">Plan Anniversary &rarr;</button>
-            </div>
-          </article>
-        </div>
+        <div class="year-bar" role="group" aria-label="Month"><span aria-hidden="true"></span><button type="button" aria-pressed="true">Jan</button><button type="button" aria-pressed="false">Feb</button><button type="button" aria-pressed="false">Mar</button><button type="button" aria-pressed="false">Apr</button><button type="button" aria-pressed="false">May</button><button type="button" aria-pressed="false">Jun</button><button type="button" aria-pressed="false">Jul</button><button type="button" aria-pressed="false">Aug</button><button type="button" aria-pressed="false">Sep</button><button type="button" aria-pressed="false">Oct</button><button type="button" aria-pressed="false">Nov</button><button type="button" aria-pressed="false">Dec</button></div>
       </div>
     </section>
 
-    <!-- Section 3: Iconic Horizons (Destinations) -->
-    <section class="section section-destinations" id="destinations">
-      <div class="container">
-        <div class="section-header">
-          <div class="header-meta">
-            <span class="section-badge">Handpicked Lands</span>
-            <h2 class="section-title">Explore Africa's Iconic Horizons</h2>
-          </div>
-          <p class="section-subtitle">
-            From the endless plains of East Africa to tropical spice islands and historic West African havens, discover our curated destinations.
-          </p>
-        </div>
-
-        <div class="destination-grid">
-          <!-- Destination 1: Kenya -->
-          <article class="destination-card">
-            <div class="dest-image-box">
-              <img decoding="async" width="1024" height="770" src="assets/images/journey-migration.webp" srcset="assets/images/journey-migration-640.webp 640w, assets/images/journey-migration.webp 1024w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Kenya Maasai Mara wildlife" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80';">
-              <span class="dest-badge">East Africa</span>
-            </div>
-            <div class="dest-body">
-              <h3 class="dest-title">Kenya</h3>
-              <p class="dest-text">The birthplace of legendary safaris, where endless landscapes meet unforgettable wildlife encounters.</p>
-              <div class="dest-footer">
-                <span class="dest-duration">Recommended: 5–10 Days</span>
-                <a href="destination.html?dest=Kenya" class="btn-text">Explore Kenya &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Destination 2: Tanzania -->
-          <article class="destination-card">
-            <div class="dest-image-box">
-              <img width="1024" height="683" decoding="async" src="assets/images/handpicked-lands/tanzania.webp" srcset="assets/images/handpicked-lands/tanzania-640.webp 640w, assets/images/handpicked-lands/tanzania.webp 1024w, assets/images/handpicked-lands/tanzania-1920.webp 1920w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Tanzania Serengeti savannah" loading="lazy" onerror="this.src='assets/images/dest-tanzania.webp';">
-              <span class="dest-badge">East Africa</span>
-            </div>
-            <div class="dest-body">
-              <h3 class="dest-title">Tanzania</h3>
-              <p class="dest-text">Vast wilderness plains, the Great Migration, and the majestic snow-capped peak of Mount Kilimanjaro.</p>
-              <div class="dest-footer">
-                <span class="dest-duration">Recommended: 7–12 Days</span>
-                <a href="destination.html?dest=Tanzania" class="btn-text">Explore Tanzania &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Destination 3: Uganda -->
-          <article class="destination-card">
-            <div class="dest-image-box">
-              <img width="1024" height="1536" decoding="async" src="assets/images/handpicked-lands/uganda.webp" srcset="assets/images/handpicked-lands/uganda-640.webp 640w, assets/images/handpicked-lands/uganda.webp 1024w, assets/images/handpicked-lands/uganda-1920.webp 1920w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Uganda Bwindi mountain gorilla sanctuary" loading="lazy" onerror="this.src='assets/images/dest-rwanda.webp';">
-              <span class="dest-badge">Central/East Africa</span>
-            </div>
-            <div class="dest-body">
-              <h3 class="dest-title">Uganda</h3>
-              <p class="dest-text">The Pearl of Africa, home to lush misty rainforests and rare mountain gorilla encounters.</p>
-              <div class="dest-footer">
-                <span class="dest-duration">Recommended: 4–8 Days</span>
-                <a href="destination.html?dest=Uganda" class="btn-text">Explore Uganda &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Destination 4: Zanzibar -->
-          <article class="destination-card">
-            <div class="dest-image-box">
-              <img width="800" height="1199" decoding="async" src="assets/images/dest-zanzibar.webp" srcset="assets/images/dest-zanzibar-640.webp 640w, assets/images/dest-zanzibar.webp 800w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Zanzibar turquoise ocean and dhow" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=800&q=80';">
-              <span class="dest-badge">Indian Ocean</span>
-            </div>
-            <div class="dest-body">
-              <h3 class="dest-title">Zanzibar</h3>
-              <p class="dest-text">Spiced breeze, turquoise Indian Ocean waters, and ancient Swahili Stone Town heritage.</p>
-              <div class="dest-footer">
-                <span class="dest-duration">Recommended: 4–7 Days</span>
-                <a href="destination.html?dest=Zanzibar" class="btn-text">Explore Zanzibar &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Destination 5: Rwanda -->
-          <article class="destination-card">
-            <div class="dest-image-box">
-              <img width="640" height="480" decoding="async" src="assets/images/handpicked-lands/rwanda.webp" alt="Rwanda Volcanoes luxury eco-lodge" loading="lazy" onerror="this.src='assets/images/dest-rwanda.webp';">
-              <span class="dest-badge">East Africa</span>
-            </div>
-            <div class="dest-body">
-              <h3 class="dest-title">Rwanda</h3>
-              <p class="dest-text">Land of a thousand hills, pioneering conservation, and sublime world-class luxury eco-lodges.</p>
-              <div class="dest-footer">
-                <span class="dest-duration">Recommended: 4–6 Days</span>
-                <a href="destination.html?dest=Rwanda" class="btn-text">Explore Rwanda &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Destination 6: Ghana -->
-          <article class="destination-card">
-            <div class="dest-image-box">
-              <img width="1024" height="683" decoding="async" src="assets/images/handpicked-lands/accra-ghana.webp" srcset="assets/images/handpicked-lands/accra-ghana-640.webp 640w, assets/images/handpicked-lands/accra-ghana.webp 1024w, assets/images/handpicked-lands/accra-ghana-1920.webp 1920w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Ghana coastal cultural heritage" loading="lazy" onerror="this.src='assets/images/dest-ghana.webp';">
-              <span class="dest-badge">West Africa</span>
-            </div>
-            <div class="dest-body">
-              <h3 class="dest-title">Ghana</h3>
-              <p class="dest-text">Vibrant coastal heritage, rich West African history, warm community spirit, and soulful cultural rhythms.</p>
-              <div class="dest-footer">
-                <span class="dest-duration">Recommended: 6–10 Days</span>
-                <a href="destination.html?dest=Ghana" class="btn-text">Explore Ghana &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Destination 7: Mauritius -->
-          <article class="destination-card">
-            <div class="dest-image-box">
-              <img width="800" height="533" decoding="async" src="assets/images/dest-mauritius.webp" srcset="assets/images/dest-mauritius-640.webp 640w, assets/images/dest-mauritius.webp 800w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Mauritius luxury island resort" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80';">
-              <span class="dest-badge">Indian Ocean</span>
-            </div>
-            <div class="dest-body">
-              <h3 class="dest-title">Mauritius</h3>
-              <p class="dest-text">Dramatic volcanic peaks, vibrant coral reefs, and legendary luxury island hospitality.</p>
-              <div class="dest-footer">
-                <span class="dest-duration">Recommended: 5–8 Days</span>
-                <a href="destination.html?dest=Mauritius" class="btn-text">Explore Mauritius &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Destination 8: Egypt -->
-          <article class="destination-card">
-            <div class="dest-image-box">
-              <img width="800" height="533" decoding="async" src="assets/images/dest-egypt.webp" srcset="assets/images/dest-egypt-640.webp 640w, assets/images/dest-egypt.webp 800w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Egypt Nile River and pharaonic heritage" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=800&q=80';">
-              <span class="dest-badge">North Africa</span>
-            </div>
-            <div class="dest-body">
-              <h3 class="dest-title">Egypt</h3>
-              <p class="dest-text">Timeless wonders along the Nile, ancient pharaonic monuments, and private desert luxury cruises.</p>
-              <div class="dest-footer">
-                <span class="dest-duration">Recommended: 7–12 Days</span>
-                <a href="destination.html?dest=Egypt" class="btn-text">Explore Egypt &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Destination 9: Malaysia -->
-          <article class="destination-card">
-            <div class="dest-image-box">
-              <img width="800" height="538" decoding="async" src="assets/images/dest-malaysia.webp" srcset="assets/images/dest-malaysia-640.webp 640w, assets/images/dest-malaysia.webp 800w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Malaysia tropical rainforest and islands" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80';">
-              <span class="dest-badge">Exotic Horizons</span>
-            </div>
-            <div class="dest-body">
-              <h3 class="dest-title">Malaysia</h3>
-              <p class="dest-text">Lush ancient rainforests, exotic wildlife sanctuaries, and serene island archipelagos for global explorers.</p>
-              <div class="dest-footer">
-                <span class="dest-duration">Recommended: 6–10 Days</span>
-                <a href="destination.html?dest=Malaysia" class="btn-text">Explore Malaysia &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Destination 10: Singapore -->
-          <article class="destination-card">
-            <div class="dest-image-box">
-              <img width="800" height="617" decoding="async" src="assets/images/dest-singapore.webp" srcset="assets/images/dest-singapore-640.webp 640w, assets/images/dest-singapore.webp 800w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Singapore garden city architecture" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=80';">
-              <span class="dest-badge">Exotic Horizons</span>
-            </div>
-            <div class="dest-body">
-              <h3 class="dest-title">Singapore</h3>
-              <p class="dest-text">A futuristic garden city gateway blending ultra-luxury hospitality with rich Asian cultural heritage.</p>
-              <div class="dest-footer">
-                <span class="dest-duration">Recommended: 3–5 Days</span>
-                <a href="destination.html?dest=Singapore" class="btn-text">Explore Singapore &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Destination 11: Turkey -->
-          <article class="destination-card">
-            <div class="dest-image-box">
-              <img width="1024" height="683" decoding="async" src="assets/images/handpicked-lands/turkey.webp" srcset="assets/images/handpicked-lands/turkey-640.webp 640w, assets/images/handpicked-lands/turkey.webp 1024w, assets/images/handpicked-lands/turkey-1920.webp 1920w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Turkey Cappadocia fairy chimneys and Bosphorus" loading="lazy" onerror="this.src='assets/images/handpicked-lands/turkey.webp';">
-              <span class="dest-badge">Exotic Horizons</span>
-            </div>
-            <div class="dest-body">
-              <h3 class="dest-title">Turkey</h3>
-              <p class="dest-text">Where East meets West in timeless splendor, featuring fairy-tale Cappadocian landscapes, subterranean antiquities, and Ottoman luxury along the Bosphorus.</p>
-              <div class="dest-footer">
-                <span class="dest-duration">Recommended: 6–10 Days</span>
-                <a href="destination.html?dest=Turkey" class="btn-text">Explore Turkey &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Destination 12: Bali -->
-          <article class="destination-card">
-            <div class="dest-image-box">
-              <img width="1024" height="683" decoding="async" src="assets/images/handpicked-lands/bali.webp" srcset="assets/images/handpicked-lands/bali-640.webp 640w, assets/images/handpicked-lands/bali.webp 1024w, assets/images/handpicked-lands/bali-1920.webp 1920w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Bali lush rice terraces and coastal temples" loading="lazy" onerror="this.src='assets/images/dest-singapore.webp';">
-              <span class="dest-badge">Exotic Horizons</span>
-            </div>
-            <div class="dest-body">
-              <h3 class="dest-title">Bali</h3>
-              <p class="dest-text">Island of the Gods, offering pristine jungle cliffside sanctuaries, sacred spiritual heritage, emerald rice terraces, and tranquil luxury ocean retreats.</p>
-              <div class="dest-footer">
-                <span class="dest-duration">Recommended: 5–9 Days</span>
-                <a href="destination.html?dest=Bali" class="btn-text">Explore Bali &rarr;</a>
-              </div>
-            </div>
-          </article>
+    <section class="postcards wrap" id="destinations">
+      <div class="head">
+        <div>
+          <h2 class="section-title">Postcards from further out</h2>
+          <p>Kenya is home, but we plan trips across Africa, to Turkey and to Asia too. Open a card to read more, or drag them around.</p>
         </div>
       </div>
+      <ul class="cards">
+          <li style="--r: -3.2deg"><a class="snap" href="destination.html?dest=Turkey" draggable="false"><span class="snap-pic"><img src="assets/images/handpicked-lands/turkey-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async" draggable="false"></span><b>Turkey</b><small>Cappadocia and Istanbul</small></a></li>
+          <li style="--r: 2.1deg"><a class="snap" href="destination.html?dest=Zanzibar" draggable="false"><span class="snap-pic"><img src="assets/images/dest-zanzibar-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async" draggable="false"></span><b>Zanzibar</b><small>Spice towns and dhows</small></a></li>
+          <li style="--r: -1.4deg"><a class="snap" href="destination.html?dest=Tanzania" draggable="false"><span class="snap-pic"><img src="assets/images/handpicked-lands/tanzania-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async" draggable="false"></span><b>Tanzania</b><small>Serengeti and Kilimanjaro</small></a></li>
+          <li style="--r: 3.4deg"><a class="snap" href="destination.html?dest=Uganda" draggable="false"><span class="snap-pic"><img src="assets/images/handpicked-lands/uganda-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async" draggable="false"></span><b>Uganda</b><small>Gorillas in the mist</small></a></li>
+          <li style="--r: 2.6deg"><a class="snap" href="destination.html?dest=Rwanda" draggable="false"><span class="snap-pic"><img src="assets/images/handpicked-lands/rwanda.webp" width="640" height="640" alt="" loading="lazy" decoding="async" draggable="false"></span><b>Rwanda</b><small>A thousand hills</small></a></li>
+          <li style="--r: -2.4deg"><a class="snap" href="destination.html?dest=Egypt" draggable="false"><span class="snap-pic"><img src="assets/images/dest-egypt-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async" draggable="false"></span><b>Egypt</b><small>Temples along the Nile</small></a></li>
+          <li style="--r: 1.6deg"><a class="snap" href="destination.html?dest=Ghana" draggable="false"><span class="snap-pic"><img src="assets/images/handpicked-lands/accra-ghana-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async" draggable="false"></span><b>Ghana</b><small>Coast and heritage</small></a></li>
+          <li style="--r: -3deg"><a class="snap" href="destination.html?dest=Mauritius" draggable="false"><span class="snap-pic"><img src="assets/images/dest-mauritius-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async" draggable="false"></span><b>Mauritius</b><small>Reefs and volcanic peaks</small></a></li>
+          <li style="--r: -1.8deg"><a class="snap" href="destination.html?dest=Bali" draggable="false"><span class="snap-pic"><img src="assets/images/handpicked-lands/bali-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async" draggable="false"></span><b>Bali</b><small>Terraces and temples</small></a></li>
+          <li style="--r: 3deg"><a class="snap" href="destination.html?dest=Malaysia" draggable="false"><span class="snap-pic"><img src="assets/images/dest-malaysia-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async" draggable="false"></span><b>Malaysia</b><small>Rainforest and skyline</small></a></li>
+          <li style="--r: -2.6deg"><a class="snap" href="destination.html?dest=Singapore" draggable="false"><span class="snap-pic"><img src="assets/images/dest-singapore-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async" draggable="false"></span><b>Singapore</b><small>Garden city nights</small></a></li>
+          <li style="--r: 1.9deg"><a class="snap" href="destination.html?dest=Kenya" draggable="false"><span class="snap-pic"><img src="assets/images/journey-migration-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async" draggable="false"></span><b>Kenya</b><small>Where our safaris begin</small></a></li>
+      </ul>
     </section>
 
-    <!-- Section 4: Signature Journeys -->
-    <section class="section section-journeys" id="journeys">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-badge">Handcrafted Itineraries</span>
-          <h2 class="section-title">Signature Tours</h2>
-          <p class="section-subtitle">
-            Meticulously curated masterworks designed to awaken wonder and deliver unforgettable luxury.
-          </p>
-        </div>
+    <section class="ways wrap" id="experiences">
+      <div class="head">
+        <h2 class="section-title">What kind of trip is it?</h2>
+      </div>
+      <ul class="rows">
+          <li><button type="button" class="row concierge-trigger" data-type="Safari Adventure"><img src="assets/images/curated-modalities/safari-adventure-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async"><strong>Safari Adventures</strong><span>Private game drives, dawn balloon rides and nights in tented camps.</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></button></li>
+          <li><button type="button" class="row concierge-trigger" data-type="Honeymoon"><img src="assets/images/curated-modalities/honeymoon-journeys-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async"><strong>Honeymoons</strong><span>Beachfront villas, dhow dinners for two and quiet nights under the stars.</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></button></li>
+          <li><button type="button" class="row concierge-trigger" data-type="Cultural Discoveries"><img src="assets/images/curated-modalities/cultural-discoveries-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async"><strong>Culture and Heritage</strong><span>West African history, Egyptian monuments and Swahili spice towns.</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></button></li>
+          <li><button type="button" class="row concierge-trigger" data-type="Wildlife Expedition"><img src="assets/images/curated-modalities/wildlife-experiences-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async"><strong>Wildlife Encounters</strong><span>Gorilla trekking in misty forests, and days spent tracking the Big Five.</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></button></li>
+          <li><button type="button" class="row concierge-trigger" data-type="City Escapes"><img src="assets/images/curated-modalities/city-escapes-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async"><strong>City Escapes</strong><span>Skylines, good food, shopping and private city tours.</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></button></li>
+          <li><button type="button" class="row concierge-trigger" data-type="Anniversary"><img src="assets/images/curated-modalities/anniversaries-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async"><strong>Anniversaries</strong><span>Vow renewals and milestone trips, planned around the two of you.</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></button></li>
+      </ul>
+    </section>
 
-        <div class="journey-showcase">
-          <!-- Journey 1: Kenya Classic Safari -->
-          <article class="journey-featured-card" data-category="Safari">
-            <div class="journey-img-wrap">
-              <img decoding="async" width="1024" height="683" src="assets/images/curated-modalities/safari-adventure.webp" srcset="assets/images/curated-modalities/safari-adventure-640.webp 640w, assets/images/curated-modalities/safari-adventure.webp 1024w, assets/images/curated-modalities/safari-adventure-1920.webp 1920w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Kenya Classic Safari" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80';">
-              <div class="journey-tag-floating">3–5 Days</div>
-            </div>
-            <div class="journey-info">
-              <div class="journey-header">
-                <span class="journey-location">Kenya • Maasai Mara</span>
-                <h3 class="journey-title">Kenya Classic Safari</h3>
-              </div>
-              <p class="journey-excerpt">
-                An intimate immersion into the legendary Maasai Mara. Rise with dawn game drives, sip sundowners under sprawling acacia canopies, and sleep under luxury canvas.
-              </p>
-              <ul class="journey-highlights">
-                <li>Private charter flights directly to Mara airstrip</li>
-                <li>Exclusive-use luxury tented camp with private butler</li>
-                <li>Guided evening bush walks with Maasai warriors</li>
-              </ul>
-              <div class="journey-cta">
-                <a href="journey.html?id=mara-classic" class="btn btn-primary">View Full Itinerary</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Journey 2: Great Migration Safari -->
-          <article class="journey-featured-card reverse" data-category="Safari">
-            <div class="journey-img-wrap">
-              <img width="1024" height="683" decoding="async" src="assets/images/signature-tours-imgs/great-migration-safari.webp" srcset="assets/images/signature-tours-imgs/great-migration-safari-640.webp 640w, assets/images/signature-tours-imgs/great-migration-safari.webp 1024w, assets/images/signature-tours-imgs/great-migration-safari-1920.webp 1920w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Great Migration Safari" loading="lazy" onerror="this.src='assets/images/journey-migration.webp';">
-              <div class="journey-tag-floating">July – October</div>
-            </div>
-            <div class="journey-info">
-              <div class="journey-header">
-                <span class="journey-location">Kenya & Tanzania</span>
-                <h3 class="journey-title">Great Migration Safari</h3>
-              </div>
-              <p class="journey-excerpt">
-                Witness one of nature's greatest spectacles. Over two million wildebeest and zebras crossing treacherous river bends in an unbroken rhythm of life and survival.
-              </p>
-              <ul class="journey-highlights">
-                <li>Front-row access to dramatic Mara River crossings</li>
-                <li>Hot air balloon safari with champagne breakfast</li>
-                <li>Expert conservationist-led tracking sessions</li>
-              </ul>
-              <div class="journey-cta">
-                <a href="journey.html?id=great-migration" class="btn btn-primary">View Full Itinerary</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Journey 3: Gorilla Kingdom Expedition -->
-          <article class="journey-featured-card" data-category="Wildlife">
-            <div class="journey-img-wrap">
-              <img width="1024" height="683" decoding="async" src="assets/images/signature-tours-imgs/gorilla-kingdom.webp" srcset="assets/images/signature-tours-imgs/gorilla-kingdom-640.webp 640w, assets/images/signature-tours-imgs/gorilla-kingdom.webp 1024w, assets/images/signature-tours-imgs/gorilla-kingdom-1920.webp 1920w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Gorilla Kingdom Expedition" loading="lazy" onerror="this.src='assets/images/journey-gorilla.webp';">
-              <div class="journey-tag-floating">Rare Encounter</div>
-            </div>
-            <div class="journey-info">
-              <div class="journey-header">
-                <span class="journey-location">Uganda + Rwanda</span>
-                <h3 class="journey-title">Gorilla Kingdom Expedition</h3>
-              </div>
-              <p class="journey-excerpt">
-                A rare, transformative encounter with gentle giants. Trek through ancient emerald mist rainforests to stand just paces away from wild mountain gorilla families.
-              </p>
-              <ul class="journey-highlights">
-                <li>Guaranteed priority gorilla trekking permits</li>
-                <li>Stays at architectural luxury sanctuaries in Volcanoes National Park</li>
-                <li>Private helicopter transfer between Kigali and Bwindi</li>
-              </ul>
-              <div class="journey-cta">
-                <a href="journey.html?id=gorilla-kingdom" class="btn btn-primary">View Full Itinerary</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Journey 4: Bush & Beach Escape -->
-          <article class="journey-featured-card reverse" data-category="Beach">
-            <div class="journey-img-wrap">
-              <img width="1024" height="681" decoding="async" src="assets/images/beach-escape.webp" srcset="assets/images/beach-escape-640.webp 640w, assets/images/beach-escape.webp 1024w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Bush & Beach Escape" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80';">
-              <div class="journey-tag-floating">10–14 Days</div>
-            </div>
-            <div class="journey-info">
-              <div class="journey-header">
-                <span class="journey-location">Kenya + Zanzibar</span>
-                <h3 class="journey-title">Bush & Beach Escape</h3>
-              </div>
-              <p class="journey-excerpt">
-                The ultimate dual-world journey. Begin with exhilarating game drives in the African bush, then transition seamlessly to warm Indian Ocean sands in Zanzibar.
-              </p>
-              <ul class="journey-highlights">
-                <li>Private Mara safari followed by oceanfront villa stay</li>
-                <li>Sunset dhow sailing and private island seafood dining</li>
-                <li>Dedicated concierge managing every seamless transit</li>
-              </ul>
-              <div class="journey-cta">
-                <a href="journey.html?id=bush-beach" class="btn btn-primary">View Full Itinerary</a>
-              </div>
-            </div>
-          </article>
+    <section class="ways wrap" id="journeys">
+      <div class="head">
+        <div>
+          <h2 class="section-title">Signature tours</h2>
+          <p>Longer journeys with a full day-by-day itinerary.</p>
         </div>
       </div>
+      <ul class="rows">
+          <li><a class="row" href="journey.html?id=mara-classic"><img src="assets/images/curated-modalities/safari-adventure-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async"><strong>Kenya Classic Safari</strong><span>Kenya • Maasai Mara</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></a></li>
+          <li><a class="row" href="journey.html?id=great-migration"><img src="assets/images/signature-tours-imgs/great-migration-safari-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async"><strong>Great Migration Safari</strong><span>Kenya & Tanzania</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></a></li>
+          <li><a class="row" href="journey.html?id=gorilla-kingdom"><img src="assets/images/signature-tours-imgs/gorilla-kingdom-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async"><strong>Gorilla Kingdom Expedition</strong><span>Uganda and Rwanda</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></a></li>
+          <li><a class="row" href="journey.html?id=bush-beach"><img src="assets/images/beach-escape-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async"><strong>Bush &amp; Beach Escape</strong><span>Kenya and Zanzibar</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></a></li>
+      </ul>
     </section>
 
-    <!-- Section 5: The Ivory Standard (SVG Tour Icons) -->
-    <section class="section section-standard" id="standard">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-badge badge-light">Uncompromising Quality</span>
+    <section class="night" id="standard">
+      <div class="wrap night-grid">
+        <div>
           <h2 class="section-title">The Ivory Standard</h2>
-          <p class="section-subtitle">
-            Our founding commitment to luxury hospitality, local authenticity, and effortless peace of mind.
-          </p>
+          <div aria-live="polite">
+            <div class="night-item"><h3>24/7 Dedicated Concierge</h3><p>Your own travel manager, reachable at any hour on WhatsApp or by phone, for last-minute requests, charters or dietary needs.</p></div>
+            <div class="night-item" hidden><h3>Private Aviation &amp; Transfers</h3><p>Fly straight to the bush airstrip, or arrive by private charter or helicopter.</p></div>
+            <div class="night-item" hidden><h3>Conservation Impact</h3><p>Every journey contributes to wildlife habitat, anti-poaching units and community projects.</p></div>
+            <div class="night-item" hidden><h3>Accessible Travelling</h3><p>Step-free stays, mobility planning and dedicated support, so every guest can explore.</p></div>
+          </div>
+          <div class="night-nav">
+            <button type="button" class="round" data-dir="-1" aria-label="Previous"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button type="button" class="round" data-dir="1" aria-label="Next"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
         </div>
-
-        <div class="standard-grid">
-          <div class="standard-card">
-            <div class="standard-icon-wrap">
-              <img src="assets/tour-icons/homepage-crafted-around-you-icon.svg" alt="24/7 Dedicated Concierge" class="standard-svg-icon">
-            </div>
-            <h3 class="standard-card-title">24/7 Dedicated Concierge</h3>
-            <p class="standard-card-text">
-              Your personal travel manager is available at any hour via private WhatsApp or phone to coordinate last-minute requests, private charters, or dietary adjustments.
-            </p>
-          </div>
-
-          <div class="standard-card">
-            <div class="standard-icon-wrap">
-              <img src="assets/tour-icons/home-page-every-detail-considered-icon.svg" alt="Private Aviation & Transfers" class="standard-svg-icon">
-            </div>
-            <h3 class="standard-card-title">Private Aviation & Transfers</h3>
-            <p class="standard-card-text">
-              Bypass commercial transit with direct bush airstrip landings, private charter helicopters, and VIP airfield arrivals.
-            </p>
-          </div>
-
-          <div class="standard-card">
-            <div class="standard-icon-wrap">
-              <img src="assets/tour-icons/home-global-excellence-icon.svg" alt="Conservation Impact" class="standard-svg-icon">
-            </div>
-            <h3 class="standard-card-title">Conservation Impact</h3>
-            <p class="standard-card-text">
-              Every luxury journey directly contributes to wildlife habitat preservation, anti-poaching units, and indigenous community development initiatives.
-            </p>
-          </div>
-
-          <div class="standard-card">
-            <div class="standard-icon-wrap">
-              <img src="assets/tour-icons/accessible-travelling.svg" alt="Accessible Travelling" class="standard-svg-icon">
-            </div>
-            <h3 class="standard-card-title">Accessible Travelling</h3>
-            <p class="standard-card-text">
-              Tailored mobility logistics, step-free luxury accommodations, and dedicated travel support ensuring seamless, uncompromised exploration for every guest.
-            </p>
-          </div>
+        <div class="orbit">
+          <img src="assets/images/safari/planet-mara.webp" srcset="assets/images/safari/planet-mara.webp 480w, assets/images/safari/planet-mara-960.webp 960w" sizes="(max-width: 768px) 104vw, 100vh" width="480" height="480" alt="" loading="lazy">
+          <button type="button" aria-label="24/7 Dedicated Concierge" aria-pressed="true"><img src="assets/tour-icons/homepage-crafted-around-you-icon.svg" width="40" height="40" alt=""></button>
+          <button type="button" aria-label="Private Aviation &amp; Transfers" aria-pressed="false"><img src="assets/tour-icons/home-page-every-detail-considered-icon.svg" width="40" height="40" alt=""></button>
+          <button type="button" aria-label="Conservation Impact" aria-pressed="false"><img src="assets/tour-icons/home-global-excellence-icon.svg" width="40" height="40" alt=""></button>
+          <button type="button" aria-label="Accessible Travelling" aria-pressed="false"><img src="assets/tour-icons/accessible-travelling.svg" width="40" height="40" alt=""></button>
         </div>
       </div>
     </section>
 
-    <!-- Section 6: Where Passion Meets The Horizon -->
-    <section class="section section-story" id="about">
-      <div class="container">
-        <div class="story-layout">
-          <div class="story-image-wrap">
-            <img width="1024" height="595" decoding="async" src="assets/images/where-passion-meets-horizon.webp" srcset="assets/images/where-passion-meets-horizon-640.webp 640w, assets/images/where-passion-meets-horizon.webp 1024w, assets/images/where-passion-meets-horizon-1920.webp 1920w" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Ivory Horizons African sunset wilderness horizon" loading="lazy" onerror="this.src='assets/images/dest-tanzania.webp';">
-          </div>
-
-          <div class="story-content">
-            <span class="section-badge">About Ivory Horizons</span>
-            <h2 class="section-title">Where Passion Meets The Horizon</h2>
-            <p class="story-lead-text" style="font-size: 1.05rem; line-height: 1.8; color: #5C4D42; margin-bottom: var(--space-4);">
-              Ivory Horizons was born from a deep reverence for Africa's untouched wilderness and a commitment to ultra-luxury travel concierge services. We curate bespoke journeys that transcend conventional travel, connecting discerning guests with the continent's most extraordinary sanctuaries, private conservancies, and rare encounters.
-            </p>
-            <div class="story-highlights-list">
-              <div class="story-item">
-                <span class="check-icon">✦</span>
-                <span>Tailor-made itineraries crafted around your exact schedule, interests, and vision</span>
-              </div>
-              <div class="story-item">
-                <span class="check-icon">✦</span>
-                <span>Direct access to exclusive-use luxury camps, private charters, and top conservancies</span>
-              </div>
-              <div class="story-item">
-                <span class="check-icon">✦</span>
-                <span>24/7 dedicated concierge assistance via private WhatsApp & direct communication</span>
-              </div>
-            </div>
-            <button type="button" class="btn btn-primary concierge-trigger" style="margin-top: var(--space-4);">Plan My Trip</button>
-          </div>
+    <section class="about wrap" id="about">
+      <div class="about-grid">
+        <img src="assets/images/where-passion-meets-horizon.webp" srcset="assets/images/where-passion-meets-horizon-640.webp 640w, assets/images/where-passion-meets-horizon.webp 1024w, assets/images/where-passion-meets-horizon-1920.webp 1920w" sizes="(max-width: 860px) 100vw, 620px" width="1024" height="595" alt="" loading="lazy" decoding="async">
+        <div>
+          <h2 class="section-title">Where Passion Meets The Horizon</h2>
+          <p>Ivory Horizons was born from a deep love of Africa's wild places. We plan every trip around your dates and interests, with direct access to camps, charters and conservancies, and a team you can reach day or night.</p>
+          <button type="button" class="go concierge-trigger">Plan My Trip<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></button>
         </div>
       </div>
     </section>
 
-    <!-- Section 7: Invitation Section Above Footer (Clean Restored Banner Without Background Image) -->
-    <section class="section section-cta">
-      <div class="container">
-        <div class="final-cta-box text-center">
-          <span class="section-badge badge-dark" style="color: var(--brown-accent-deep);">Your Invitation</span>
-          <h2 class="final-cta-headline">Ready To Discover What Lies Beyond The Horizon?</h2>
-          <p class="final-cta-subtext">
-            Let our travel specialists design an extraordinary trip tailored exclusively to your vision.
-          </p>
-          <button type="button" class="btn btn-primary btn-large concierge-trigger" id="finalCtaBtn">Plan My Trip</button>
-        </div>
+    <section class="journal wrap" id="journal">
+      <div class="head">
+        <h2 class="section-title">From the journal</h2>
+        <a class="go " href="blog.html">All stories<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></a>
       </div>
+      <a class="story" href="kenya-travel-insurance-update.html">
+        <img src="assets/images/journey-migration.webp" width="1024" height="770" alt="" loading="lazy" decoding="async">
+        <span>
+          <h3>Travelling to Kenya? New mandatory travel insurance requirement</h3>
+          <p>What changes for your eTA, what it costs, and why you still need your own cover.</p>
+          <small>3 min read</small>
+        </span>
+      </a>
     </section>
   </main>
 
@@ -758,9 +419,22 @@
   <div class="footer-outer-wrapper">
     <footer class="site-footer footer-popout-card" id="contact">
       <div class="footer-card-inner">
-        <div class="footer-card-top">
-          <div class="footer-tag-badge">✦ Contact Travel Planning</div>
-          <h2 class="footer-headline">Interested in creating a bespoke trip, exploring private safaris, or simply learning more?</h2>
+        <div class="footer-top">
+          <div>
+            <h2 class="footer-headline">Where to next?</h2>
+            <p>Tell us your dates and who is coming. We will plan the rest and send you a quote.</p>
+          </div>
+          <div>
+            <div class="board-head" aria-hidden="true"><span>Nights</span><span>Safari</span></div>
+            <ul class="board">
+              <li><a href="safari-samburu.html" aria-label="Samburu, 6 nights: view trip"><span class="flaps" data-text="6" aria-hidden="true">6</span><span class="flaps" data-text="SAMBURU" aria-hidden="true">SAMBURU</span><span class="board-go" aria-hidden="true">View trip</span></a></li>
+              <li><a href="safari-ol-pejeta.html" aria-label="Ol Pejeta, 6 nights: view trip"><span class="flaps" data-text="6" aria-hidden="true">6</span><span class="flaps" data-text="OL PEJETA" aria-hidden="true">OL PEJETA</span><span class="board-go" aria-hidden="true">View trip</span></a></li>
+              <li><a href="safari-amboseli.html" aria-label="Amboseli, 6 nights: view trip"><span class="flaps" data-text="6" aria-hidden="true">6</span><span class="flaps" data-text="AMBOSELI" aria-hidden="true">AMBOSELI</span><span class="board-go" aria-hidden="true">View trip</span></a></li>
+              <li><a href="safari-mara-wonders.html" aria-label="Masai Mara, 4 nights: view trip"><span class="flaps" data-text="4" aria-hidden="true">4</span><span class="flaps" data-text="MASAI MARA" aria-hidden="true">MASAI MARA</span><span class="board-go" aria-hidden="true">View trip</span></a></li>
+              <li><a href="safari-nakuru.html" aria-label="Nakuru, 8 nights: view trip"><span class="flaps" data-text="8" aria-hidden="true">8</span><span class="flaps" data-text="NAKURU" aria-hidden="true">NAKURU</span><span class="board-go" aria-hidden="true">View trip</span></a></li>
+              <li><a href="safari-diani.html" aria-label="Diani, 7 nights: view trip"><span class="flaps" data-text="7" aria-hidden="true">7</span><span class="flaps" data-text="DIANI" aria-hidden="true">DIANI</span><span class="board-go" aria-hidden="true">View trip</span></a></li>
+            </ul>
+          </div>
         </div>
 
         <div class="footer-card-middle">
@@ -771,13 +445,12 @@
           </div>
 
           <div class="footer-nav-menu">
-            <a href="#destinations">Destinations</a>
-            <a href="#experiences">Experiences</a>
-            <a href="#journeys">Tours</a>
-            <a href="accommodation.html">Accommodation</a>
-            <a href="blog.html">Blog Journal</a>
-            <a href="#about">About Us</a>
-            <a href="#contact">Contact</a>
+            <a href="index.html#safaris">Safaris</a>
+            <a href="index.html#destinations">Destinations</a>
+            <a href="accommodation.html">Stays</a>
+            <a href="blog.html">Journal</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
           </div>
         </div>
 
@@ -1369,6 +1042,8 @@
   </dialog>
 
   <script src="assets/vendor/lenis/lenis.min.js" defer></script>
+  <script src="planet.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="safari.js" defer></script>
 </body>
 </html>
