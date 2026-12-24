@@ -21,14 +21,12 @@
   <meta name="apple-mobile-web-app-title" content="Ivory Horizons">
   <link rel="manifest" href="site.webmanifest">
   
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&display=swap"></noscript>
-  
   <link rel="stylesheet" href="assets/vendor/lenis/lenis.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="assets/vendor/lenis/lenis.css"></noscript>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-supersoft-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/glacial-indifference-400.woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="safari.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,19 +51,16 @@
   <header class="site-header" id="siteHeader">
     <div class="header-container">
       <a href="index.html" class="brand-logo" aria-label="Ivory Horizons Home">
-        <img width="645" height="298" src="assets/images/ivory-dark-no-bg.png" alt="Ivory Horizons Logo" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="logo-mark-text" style="display: none;"><span class="logo-accent">Ivory</span> Horizons</span>
+        <img width="645" height="298" src="assets/images/ivory-dark-no-bg.png" alt="Ivory Horizons Tours logo" class="brand-logo-img">
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
         <ul class="nav-list">
-          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="index.html#safaris" class="nav-link">Safaris</a></li>
           <li><a href="index.html#offers" class="nav-link active">Offers</a></li>
           <li><a href="index.html#destinations" class="nav-link">Destinations</a></li>
-          <li><a href="index.html#experiences" class="nav-link">Experiences</a></li>
-          <li><a href="index.html#journeys" class="nav-link">Tours</a></li>
-          <li><a href="accommodation.html" class="nav-link">Accommodation</a></li>
-          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="accommodation.html" class="nav-link">Stays</a></li>
+          <li><a href="blog.html" class="nav-link">Journal</a></li>
           <li><a href="index.html#about" class="nav-link">About</a></li>
           <li><a href="index.html#contact" class="nav-link">Contact</a></li>
         </ul>
@@ -192,9 +187,22 @@
   <div class="footer-outer-wrapper">
     <footer class="site-footer footer-popout-card" id="contact">
       <div class="footer-card-inner">
-        <div class="footer-card-top">
-          <div class="footer-tag-badge">✦ Contact Travel Planning</div>
-          <h2 class="footer-headline">Interested in creating a bespoke trip, exploring private safaris, or simply learning more?</h2>
+        <div class="footer-top">
+          <div>
+            <h2 class="footer-headline">Where to next?</h2>
+            <p>Tell us your dates and who is coming. We will plan the rest and send you a quote.</p>
+          </div>
+          <div>
+            <div class="board-head" aria-hidden="true"><span>Nights</span><span>Safari</span></div>
+            <ul class="board">
+              <li><a href="safari-samburu.html" aria-label="Samburu, 6 nights: view trip"><span class="flaps" data-text="6" aria-hidden="true">6</span><span class="flaps" data-text="SAMBURU" aria-hidden="true">SAMBURU</span><span class="board-go" aria-hidden="true">View trip</span></a></li>
+              <li><a href="safari-ol-pejeta.html" aria-label="Ol Pejeta, 6 nights: view trip"><span class="flaps" data-text="6" aria-hidden="true">6</span><span class="flaps" data-text="OL PEJETA" aria-hidden="true">OL PEJETA</span><span class="board-go" aria-hidden="true">View trip</span></a></li>
+              <li><a href="safari-amboseli.html" aria-label="Amboseli, 6 nights: view trip"><span class="flaps" data-text="6" aria-hidden="true">6</span><span class="flaps" data-text="AMBOSELI" aria-hidden="true">AMBOSELI</span><span class="board-go" aria-hidden="true">View trip</span></a></li>
+              <li><a href="safari-mara-wonders.html" aria-label="Masai Mara, 4 nights: view trip"><span class="flaps" data-text="4" aria-hidden="true">4</span><span class="flaps" data-text="MASAI MARA" aria-hidden="true">MASAI MARA</span><span class="board-go" aria-hidden="true">View trip</span></a></li>
+              <li><a href="safari-nakuru.html" aria-label="Nakuru, 8 nights: view trip"><span class="flaps" data-text="8" aria-hidden="true">8</span><span class="flaps" data-text="NAKURU" aria-hidden="true">NAKURU</span><span class="board-go" aria-hidden="true">View trip</span></a></li>
+              <li><a href="safari-diani.html" aria-label="Diani, 7 nights: view trip"><span class="flaps" data-text="7" aria-hidden="true">7</span><span class="flaps" data-text="DIANI" aria-hidden="true">DIANI</span><span class="board-go" aria-hidden="true">View trip</span></a></li>
+            </ul>
+          </div>
         </div>
 
         <div class="footer-card-middle">
@@ -205,12 +213,11 @@
           </div>
 
           <div class="footer-nav-menu">
+            <a href="index.html#safaris">Safaris</a>
             <a href="index.html#destinations">Destinations</a>
-            <a href="index.html#experiences">Experiences</a>
-            <a href="index.html#journeys">Tours</a>
-            <a href="accommodation.html">Accommodation</a>
-            <a href="blog.html">Blog Journal</a>
-            <a href="index.html#about">About Us</a>
+            <a href="accommodation.html">Stays</a>
+            <a href="blog.html">Journal</a>
+            <a href="index.html#about">About</a>
             <a href="index.html#contact">Contact</a>
           </div>
         </div>
@@ -804,5 +811,6 @@
 
   <script src="assets/vendor/lenis/lenis.min.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="safari.js" defer></script>
 </body>
 </html>
