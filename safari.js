@@ -64,7 +64,7 @@
     const list = world.dataset.place ? [[world.dataset.place]] : HERO;
     const scenes = list.map(([id]) => ({ ...PLACES[id], pano: P(id), sky: rgb(PLACES[id].sky) }));
     const thumbs = $$('.world-thumb', world), autoBtn = $('.world-auto', world);
-    let at = 0, planet = null, auto = !reduced && list.length > 1, visible = true, timer;
+    let at = 0, planet = null, auto = !reduced && list.length > 1, visible = true, timer, settled = false;
     try { planet = new IvoryPlanet(canvas, scenes); } catch (err) { console.info('Planet hero fell back to stills:', err.message); }
 
     const birds = flock(birdCanvas, world); birds.set(list[0][0]);
@@ -75,22 +75,31 @@
       if (byUser) setAuto(false);
       if (i === at) return;
       at = i; const [id, name, line, where, nights, href] = list[i];
-      thumbs.forEach((t, n) => t.setAttribute('aria-pressed', String(n === i)));
-      const active = thumbs[i], rail = active && active.parentElement;
-      if (rail && rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: active.offsetLeft - rail.clientWidth / 2 + 27, behavior: reduced ? 'auto' : 'smooth' });
-      world.classList.add('is-swapping');
-      setTimeout(() => {
+      mark(i); clearTimeout(timer);
+      const swap = () => { if (at !== i) return; world.classList.add('is-swapping'); setTimeout(() => {
         if (at !== i) return;
         const title = $('.world-name', world); title.textContent = name; title.toggleAttribute('data-long', name.length > 8);
         $('.world-line', world).textContent = line; $('[data-where]', world).textContent = where; $('[data-nights]', world).textContent = nights;
         $('.see', world).href = href; $('.see', world).setAttribute('aria-label', 'See the trip: ' + name);
         world.style.setProperty('--sky', PLACES[id].sky); birds.set(id); world.classList.remove('is-swapping');
         if (!planet || !planet.live) { poster.srcset = `assets/images/safari/planet-${id}.webp 480w, assets/images/safari/planet-${id}-960.webp 960w`; poster.src = `assets/images/safari/planet-${id}.webp`; }
-      }, reduced ? 0 : 330);
-      if (planet) { planet.go(i).catch(() => {}); planet.load((i + 1) % list.length).catch(() => {}); }
-      queue();
+        queue();
+      }, reduced ? 0 : 330); };
+      if (!planet) return swap();
+      // on a slow connection the words wait for their landscape, so the two always match
+      planet.load(i).then(() => { swap(); planet.go(i); planet.load((i + 1) % list.length).catch(() => {}); }, () => {
+        if (at !== i) return;
+        if (planet.live) { at = planet.next >= 0 ? planet.next : planet.index; mark(at); queue(); } else swap();
+      });
     };
-    const queue = () => { clearTimeout(timer); if (auto && visible) timer = setTimeout(() => (document.hidden || document.querySelector('dialog[open]')) ? queue() : show(at + 1), 7500); };
+    const mark = (i) => {
+      thumbs.forEach((t, n) => t.setAttribute('aria-pressed', String(n === i)));
+      const active = thumbs[i], rail = active && active.parentElement;
+      if (!rail || rail.scrollWidth <= rail.clientWidth) return;
+      const a = active.getBoundingClientRect(), b = rail.getBoundingClientRect();
+      rail.scrollTo({ left: rail.scrollLeft + a.left - b.left - (b.width - a.width) / 2, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    const queue = () => { clearTimeout(timer); if (auto && visible && settled) timer = setTimeout(() => (document.hidden || document.querySelector('dialog[open]')) ? queue() : show(at + 1), 7500); };
     const setAuto = (on) => {
       auto = on; if (autoBtn) { autoBtn.setAttribute('aria-label', on ? 'Pause the slideshow' : 'Play the slideshow'); autoBtn.classList.toggle('is-paused', !on);
         $('path', autoBtn).setAttribute('d', on ? 'M9 6v12M15 6v12' : 'M8 5l11 7-11 7z'); }
@@ -111,7 +120,7 @@
     addEventListener('scroll', measure, { passive: true }); addEventListener('resize', measure); measure();
 
     if (planet) {
-      planet.load(0).then(() => { planet.draw(); poster.style.visibility = 'hidden'; if (visible) planet.start(); if (list.length > 1) planet.load(1).catch(() => {}); queue(); }).catch(() => {});
+      planet.load(0).then(() => { settled = true; planet.draw(); poster.style.visibility = 'hidden'; if (visible) planet.start(); if (list.length > 1) planet.load(1).catch(() => {}); queue(); }).catch(() => { settled = true; queue(); });
       // tilt with the pointer, drag to spin
       if (matchMedia('(hover: hover)').matches) stage.addEventListener('pointermove', (e) => {
         planet.aim = [(e.clientX / innerWidth - .5) * 26 * (1 - open), -(e.clientY / innerHeight - .5) * 20 * (1 - open)];
@@ -120,7 +129,7 @@
       canvas.addEventListener('pointerdown', (e) => { px = e.clientX; canvas.setPointerCapture(e.pointerId); });
       canvas.addEventListener('pointermove', (e) => { if (px === null) return; const d = e.clientX - px; px = e.clientX; planet.rot -= d * .0011; planet.spin = -d * .03; });
       ['pointerup', 'pointercancel'].forEach((ev) => canvas.addEventListener(ev, () => { px = null; }));
-    } else queue();
+    } else { settled = true; queue(); }
 
     let birdRaf; const tick = (now) => { birds.draw(now / 1000, open); birdRaf = requestAnimationFrame(tick); };
     if (!reduced) birdRaf = requestAnimationFrame(tick);
